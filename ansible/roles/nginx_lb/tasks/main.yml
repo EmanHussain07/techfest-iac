@@ -1,0 +1,19 @@
+---
+- name: Install the load balancer configuration (round robin over all web servers)
+  ansible.builtin.template:
+    src: lb.conf.j2
+    dest: /etc/nginx/conf.d/techfest-lb.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Flush handlers so the load balancer is live before the check
+  ansible.builtin.meta: flush_handlers
+
+- name: Check that the load balancer answers
+  ansible.builtin.uri:
+    url: http://localhost/
+    return_content: true
+  register: page
+  failed_when: "'Tech Fest' not in page.content"

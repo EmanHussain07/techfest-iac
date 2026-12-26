@@ -1,0 +1,16 @@
+---
+# Play 1: the web servers. Play 2: the Nginx load balancer.
+# Run it twice: the second run must report changed=0 (idempotent).
+- name: Configure the Tech Fest web servers
+  hosts: webservers
+  become: true
+  roles:
+    - common
+    - webserver
+
+- name: Configure the Nginx load balancer
+  hosts: loadbalancer
+  become: true
+  roles:
+    - common
+    - nginx_lb

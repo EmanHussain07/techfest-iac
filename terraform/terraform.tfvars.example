@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars to change a default. terraform.tfvars is git-ignored.
+region        = "ap-south-1"
+instance_type = "t3.micro"
+server_count  = 2
+
+# admin_cidr  = "203.0.113.10/32"   # leave out to use your current public IP

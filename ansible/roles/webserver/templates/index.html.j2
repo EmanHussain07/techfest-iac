@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ fest_name }}</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>{{ fest_name }}</h1>
+    <p class="tagline">{{ fest_tagline }}</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Events</h2>
+      <ul>
+        <li>Hackathon (24 hours)</li>
+        <li>Capture the Flag</li>
+        <li>Robo Race</li>
+        <li>Cloud Quiz</li>
+      </ul>
+    </section>
+
+    <section class="card server">
+      <h2>Served by</h2>
+      <p class="label">{{ server_label }}</p>
+      <p>Hostname: <strong>{{ ansible_facts['hostname'] }}</strong></p>
+      <p>Private IP: {{ private_ip }}</p>
+    </section>
+  </main>
+
+  <footer>Deployed with Terraform and Ansible</footer>
+</body>
+</html>

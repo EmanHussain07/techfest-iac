@@ -1,0 +1,23 @@
+# Managed by Ansible - do not edit by hand.
+upstream techfest_backend {
+{% for host in groups['webservers'] %}
+    server {{ hostvars[host]['private_ip'] }}:80 max_fails=2 fail_timeout=10s;
+{% endfor %}
+}
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    add_header X-Load-Balancer "techfest-lb" always;
+
+    location / {
+        proxy_pass http://techfest_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}

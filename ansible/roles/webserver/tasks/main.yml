@@ -1,0 +1,43 @@
+---
+- name: Create the web root
+  ansible.builtin.file:
+    path: /var/www/techfest
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Copy the style sheet
+  ansible.builtin.copy:
+    src: style.css
+    dest: /var/www/techfest/style.css
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Create the Tech Fest home page (shows the hostname of the server)
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/techfest/index.html
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Install the Nginx site configuration
+  ansible.builtin.template:
+    src: techfest.conf.j2
+    dest: /etc/nginx/conf.d/techfest.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Flush handlers so the site is live before the check
+  ansible.builtin.meta: flush_handlers
+
+- name: Check that the page is served
+  ansible.builtin.uri:
+    url: http://localhost/
+    return_content: true
+  register: page
+  failed_when: "'Tech Fest' not in page.content"

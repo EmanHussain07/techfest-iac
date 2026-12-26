@@ -1,0 +1,16 @@
+# Managed by Ansible - do not edit by hand.
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    root /var/www/techfest;
+    index index.html;
+
+    # Shows which server answered (useful with curl -I through the load balancer).
+    add_header X-Served-By "{{ server_label }}" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

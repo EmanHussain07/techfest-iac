@@ -1,0 +1,33 @@
+# Terraform: state, plugins, local variable files, backend settings
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+terraform/backend.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets: private keys, key files, environment files
+*.pem
+*.key
+id_*
+!id_*.pub
+techfest_key
+techfest_key.pub
+.env
+*.env
+
+# Ansible: generated inventory and retry files
+ansible/inventory.ini
+*.retry
+
+# Editors, OS, report files
+.vscode/
+.idea/
+.DS_Store
+*.zip
